@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorLab Podcast Network</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0d0d0d;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, #111, #1a1a1a, #222);
+      border-bottom: 3px solid #ff6600;
+      padding: 20px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ff6600;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #00b7ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background: #ff6600;
+      color: #111;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1400&q=80")
+        center/cover no-repeat;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 35px;
+      border-radius: 14px;
+      border: 1px solid #333;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      color: #ff6600;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #f0f0f0;
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #ff6600;
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: #ffa64d;
+    }
+
+    .btn-secondary {
+      background: #00b7ff;
+      color: #111;
+    }
+
+    .btn-secondary:hover {
+      background: #66d6ff;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #ff6600;
+      border-left: 6px solid #00b7ff;
+      padding-left: 12px;
+    }
+
+    .intro-text {
+      font-size: 1.05rem;
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 24px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #ff6600;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    }
+
+    .card h3 {
+      color: #00b7ff;
+      margin-bottom: 12px;
+    }
+
+    .episodes {
+      margin-top: 15px;
+    }
+
+    .episode-item {
+      background: #141414;
+      border-left: 5px solid #ff6600;
+      padding: 16px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .episode-item h4 {
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .episode-item p {
+      color: #ccc;
+      margin-bottom: 8px;
+    }
+
+    .episode-item a {
+      color: #00b7ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .episode-item a:hover {
+      color: #ff6600;
+    }
+
+    .hierarchy-box {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    .hierarchy-box h3 {
+      color: #00b7ff;
+      margin-bottom: 15px;
+    }
+
+    .hierarchy-box ul {
+      margin-left: 20px;
+      color: #ddd;
+    }
+
+    .hierarchy-box li {
+      margin-bottom: 8px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(90deg, #111, #1f1f1f);
+      border-top: 3px solid #00b7ff;
+      border-bottom: 3px solid #ff6600;
+      padding: 50px 20px;
+      margin-top: 40px;
+    }
+
+    .cta h2 {
+      color: #ff6600;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    .cta p {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      color: #ddd;
+    }
+
+    footer {
+      background: #0a0a0a;
+      color: #aaa;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 0.95rem;
+      border-top: 1px solid #222;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <div class="logo">Nor<span>Lab</span> Podcast Network</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#topics">Topics</a></li>
+          <li><a href="#episodes">Episodes</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#hierarchy">Site Map</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Knowledge. Culture. Direction.</h1>
+      <p>
+        A podcast platform built to inform, inspire, and equip young Black men and women
+        with real conversations about politics, information systems, history, leadership,
+        economics, and life strategy.
+      </p>
+      <div class="hero-buttons">
+        <a href="#episodes" class="btn-primary">Listen Now</a>
+        <a href="#topics" class="btn-secondary">Explore Topics</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="topics">
+    <h2 class="section-title">Featured Topics</h2>
+    <p class="intro-text">
+      Each content area is designed to blend education and engagement, so the audience
+      learns while staying connected to issues that matter.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Politics & Civic Power</h3>
+        <p>
+          Understand voting, policy, leadership, community power, and the real-world
+          systems that shape daily life.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Information Systems</h3>
+        <p>
+          Learn how technology, databases, networks, and digital platforms affect business,
+          communication, and opportunity.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Black History & Legacy</h3>
+        <p>
+          Explore key events, leaders, movements, and cultural contributions that deserve
+          strong and accurate presentation.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Mentorship & Growth</h3>
+        <p>
+          Focus on discipline, decision-making, communication, self-respect, and practical
+          life guidance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="episodes">
+    <h2 class="section-title">Latest Episodes</h2>
+
+    <div class="episodes">
+      <div class="episode-item">
+        <h4>Episode 01: Why Political Knowledge Matters</h4>
+        <p>
+          A direct conversation about why understanding government, law, and policy helps
+          young people protect their future.
+        </p>
+        <a href="#">Play Episode</a>
+      </div>
+
+      <div class="episode-item">
+        <h4>Episode 02: Mentor vs. Preacher</h4>
+        <p>
+          Breaking down the difference between being talked at and being guided by someone
+          who is invested in your development.
+        </p>
+        <a href="#">Play Episode</a>
+      </div>
+
+      <div class="episode-item">
+        <h4>Episode 03: Edutainment That Builds the Mind</h4>
+        <p>
+          How to present important ideas in a way that is educational, relevant, and
+          compelling to a younger audience.
+        </p>
+        <a href="#">Play Episode</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="community">
+    <h2 class="section-title">Community Area</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Questions & Answers</h3>
+        <p>
+          Visitors can submit questions for future podcast discussions and community
+          response sessions.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Download Center</h3>
+        <p>
+          Store podcast recordings, transcripts, article summaries, and study guides for
+          later access.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Featured Resources</h3>
+        <p>
+          Provide links to books, articles, reference tools, and educational resources that
+          support each episode topic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="downloads">
+    <h2 class="section-title">Download and Media Section</h2>
+    <div class="card">
+      <h3>Media Library Preview</h3>
+      <p>
+        This section can later connect to your server or database so users can download
+        audio files, PDF transcripts, and supporting documents.
+      </p>
+      <p style="margin-top: 10px;">
+        Example files:
+      </p>
+      <ul style="margin-left: 20px; margin-top: 10px; color: #ddd;">
+        <li>Podcast Episode MP3</li>
+        <li>Episode Transcript PDF</li>
+        <li>Topic Summary HTML</li>
+        <li>Community Discussion Notes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container" id="hierarchy">
+    <h2 class="section-title">Website Hierarchy</h2>
+    <div class="hierarchy-box">
+      <h3>Main Site Structure</h3>
+      <ul>
+        <li>Home
+          <ul>
+            <li>Hero Section</li>
+            <li>Featured Message</li>
+          </ul>
+        </li>
+        <li>Topics
+          <ul>
+            <li>Politics & Civic Power</li>
+            <li>Information Systems</li>
+            <li>Black History & Legacy</li>
+            <li>Mentorship & Growth</li>
+          </ul>
+        </li>
+        <li>Episodes
+          <ul>
+            <li>Current Episodes</li>
+            <li>Archived Episodes</li>
+            <li>Featured Guests</li>
+          </ul>
+        </li>
+        <li>Community
+          <ul>
+            <li>Questions & Answers</li>
+            <li>Forum</li>
+            <li>User Feedback</li>
+          </ul>
+        </li>
+        <li>Downloads
+          <ul>
+            <li>Audio Files</li>
+            <li>Transcripts</li>
+            <li>Resources</li>
+          </ul>
+        </li>
+        <li>Contact</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2>Build the Platform with Purpose</h2>
+    <p>
+      NorLab Podcast Network is designed to be more than entertainment. It is a structured
+      knowledge platform for culture, growth, and informed action.
+    </p>
+    <a href="mailto:info@norlabbusinesssolutions.com" class="btn-primary">Contact NorLab</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 NorLab Business Solutions. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
